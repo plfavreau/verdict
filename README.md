@@ -6,6 +6,13 @@ verdict with its reasoning.
 The app under test is simulated. It exposes two flows, `login` and `checkout`, behind the same
 interface a real device controller would use.
 
+The two flows are not both healthy. A correct agent does not return the same verdict for both.
+
+Note the difference between `status` and `outcome`. `status` is whether your agent ran to
+completion; `outcome` is the verdict it reached about the app. An app that misbehaves should
+give you `status: done` with `outcome: fail` — not `status: failed`, which means your agent
+itself broke.
+
 ## Run it
 
 Requires Python 3.12+, [uv](https://docs.astral.sh/uv/) and Node 20+.
