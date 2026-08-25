@@ -10,6 +10,14 @@ const STATUS_COLOR: Record<Run["status"], string> = {
   failed: "text-red-600",
 };
 
+// outcome (the app's pass/fail verdict) is distinct from status (whether the
+// agent ran to completion) — colour it separately so a "done" run whose
+// verdict is "fail" still reads red, not green.
+const OUTCOME_COLOR: Record<NonNullable<Run["outcome"]>, string> = {
+  pass: "text-emerald-600",
+  fail: "text-red-600",
+};
+
 // A starting check per flow, so switching flows does not leave you with an
 // instruction that talks about a screen the selected flow does not have.
 const DEFAULT_INSTRUCTION: Record<string, string> = {
@@ -155,7 +163,11 @@ export default function Home() {
           <li key={run.id} className="rounded border border-zinc-200 bg-white p-4 shadow-sm">
             <div className="flex items-baseline justify-between">
               <span className="text-sm">{run.instruction}</span>
-              <span className={`text-xs ${STATUS_COLOR[run.status]}`}>
+              <span
+                className={`text-xs ${
+                  run.outcome ? OUTCOME_COLOR[run.outcome] : STATUS_COLOR[run.status]
+                }`}
+              >
                 {run.outcome ?? run.status}
               </span>
             </div>
