@@ -11,6 +11,29 @@ export type Run = {
   error: string | null;
 };
 
+export type FlowElement = {
+  id: string;
+  type: string;
+  label: string | null;
+};
+
+export type FlowScreen = {
+  name: string;
+  elements: FlowElement[];
+};
+
+export type Flow = {
+  name: string;
+  start: string;
+  screens: FlowScreen[];
+};
+
+export async function listFlows(): Promise<Flow[]> {
+  const res = await fetch(`${API_URL}/flows`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`list flows failed: ${res.status}`);
+  return res.json();
+}
+
 export async function listRuns(): Promise<Run[]> {
   const res = await fetch(`${API_URL}/runs`, { cache: "no-store" });
   if (!res.ok) throw new Error(`list runs failed: ${res.status}`);
