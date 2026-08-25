@@ -17,9 +17,7 @@ class Screen:
     def to_dict(self) -> dict:
         return {
             "screen": self.name,
-            "elements": [
-                {"id": e.id, "type": e.type, "label": e.label} for e in self.elements
-            ],
+            "elements": [{"id": e.id, "type": e.type, "label": e.label} for e in self.elements],
         }
 
 

@@ -1,4 +1,4 @@
-from typing import Callable
+from collections.abc import Callable
 
 from backend.domain.ports.agent import Agent
 from backend.domain.ports.app_driver import AppDriver
@@ -30,7 +30,9 @@ class ProcessRun:
             driver = self._driver_factory(run.flow)
             verdict = await self._agent.run(run.instruction, driver)
             run.complete(verdict)
-        except Exception as exc:
+        # Anything the agent throws is a result, not a crash: the worker has to
+        # survive it and the failure has to reach the user.
+        except Exception as exc:  # noqa: BLE001
             run.fail(f"{type(exc).__name__}: {exc}")
 
         await self._runs.save(run)
