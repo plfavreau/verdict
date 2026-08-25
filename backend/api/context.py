@@ -2,6 +2,7 @@ from backend.application.get_run import GetRun
 from backend.application.process_run import ProcessRun
 from backend.application.submit_run import SubmitRun
 from backend.infrastructure.agent.openrouter_agent import OpenRouterAgent
+from backend.infrastructure.driver.screens import FLOWS
 from backend.infrastructure.driver.simulated_app_driver import SimulatedAppDriver
 from backend.infrastructure.persistence.in_memory_run_repository import (
     InMemoryRunRepository,
@@ -22,3 +23,4 @@ class AppContext:
         self.get_run = GetRun(runs)
         self.process_run = ProcessRun(runs, agent, SimulatedAppDriver)
         self.worker = Worker(queue, self.process_run)
+        self.flows = FLOWS

@@ -1,8 +1,9 @@
 from fastapi import APIRouter, HTTPException, Request
 
-from backend.api.schemas import RunResponse, SubmitRunRequest
+from backend.api.schemas import FlowResponse, RunResponse, SubmitRunRequest
 
 router = APIRouter(prefix="/runs", tags=["runs"])
+flows_router = APIRouter(prefix="/flows", tags=["flows"])
 
 
 def _context(request: Request):
@@ -27,3 +28,9 @@ async def get_run(run_id: str, request: Request) -> RunResponse:
     if run is None:
         raise HTTPException(status_code=404, detail="run not found")
     return RunResponse.from_domain(run)
+
+
+@flows_router.get("", response_model=list[FlowResponse])
+async def list_flows(request: Request) -> list[FlowResponse]:
+    flows = _context(request).flows
+    return [FlowResponse.from_flow_def(name, flow) for name, flow in flows.items()]
